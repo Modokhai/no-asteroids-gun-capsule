@@ -1,0 +1,15 @@
+# Save backups: private, and they hold a Steam ID
+/backup/
+# Build output
+/build/
+bin/
+obj/
+*.pdb
+# Bundled MelonLoader and built mod: these ship in the release zip, not the source
+/package/*.zip
+/package/*/files/MelonLoader/
+/package/*/files/winhttp.dll
+/package/*/files/Mods/
+# Logs and saves, wherever they turn up
+*.log
+*.nasave*

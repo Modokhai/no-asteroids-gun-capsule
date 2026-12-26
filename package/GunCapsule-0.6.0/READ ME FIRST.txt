@@ -1,0 +1,26 @@
+GUN CAPSULE 0.6.0 for No Asteroids
+
+INSTALL
+1. Unzip this whole folder anywhere. Close the game.
+2. Double-click Install.cmd. Windows may warn about an unknown file: More info, Run anyway.
+3. Start the game from Steam. The first start needs internet and takes a few minutes.
+
+By hand instead: copy MelonLoader, winhttp.dll and Mods from "files" into the game folder
+(Steam: right-click No Asteroids, Manage, Browse local files). MelonLoader also needs the
+.NET 6 Desktop Runtime (x64) from https://dotnet.microsoft.com/download/dotnet/6.0
+
+CO-OP
+- Everyone who wants to see or fly the capsule needs this same version.
+- There is one capsule for the crew. Anyone can fly it, one at a time.
+- Only the host buys it: engineering bay, Upgrades, Gun Capsule.
+- Your crewmate gets the usual red no-fire circle, and the capsule's guns will not fire into it.
+
+FLY
+Sit at the ship's guns, V to turn them on, G to launch.
+Mouse aim, WASD, Space up, Ctrl down, Q/E roll, left and right click fire ship guns 1 and 2.
+G near the ship docks. Hold G anywhere to come home. Shift boosts once you own Thrusters.
+
+REMOVE
+Delete Mods\GunCapsule.dll. To remove all modding, also delete winhttp.dll and the MelonLoader folder.
+
+MelonLoader 0.7.5 (github.com/LavaGang/MelonLoader, Apache License 2.0) is included unmodified.
