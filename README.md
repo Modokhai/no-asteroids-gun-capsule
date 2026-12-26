@@ -1,5 +1,10 @@
 # Gun Capsule for No Asteroids
 
+## Download
+
+**[Download GunCapsule-0.6.0.zip](https://github.com/Modokhai/no-asteroids-gun-capsule/raw/main/GunCapsule-0.6.0.zip)** (23 MB), unzip it, close the game and run `Install.cmd`.
+The first game start needs internet and takes a few minutes. MelonLoader is included.
+
 Fly the ship's gun around the asteroid. It is the same gun: same weapon, upgrades, damage, ore and battery.
 Flying costs no battery.
 
@@ -48,7 +53,7 @@ Not tested: the host flying while a guest mines, Thrusters, and a real game over
 
 ## Installing on another PC
 
-Send `package\GunCapsule-0.6.0.zip`. Unzip, close the game, run `Install.cmd`.
+Use the download at the top of this page.
 
 ## Settings
 
