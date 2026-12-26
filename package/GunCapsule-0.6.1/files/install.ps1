@@ -34,7 +34,7 @@ try {
     New-Item -ItemType Directory -Force -Path "$Game\Mods" | Out-Null
     Copy-Item -LiteralPath "$src\Mods\GunCapsule.dll" -Destination "$Game\Mods\GunCapsule.dll" -Force
     if ((Get-FileHash -LiteralPath "$src\Mods\GunCapsule.dll").Hash -ne (Get-FileHash -LiteralPath "$Game\Mods\GunCapsule.dll").Hash) { Stop-Install 'The mod file did not copy correctly. Run this again.' }
-    Write-Host 'Gun Capsule 0.6.0 installed.' -ForegroundColor Green
+    Write-Host 'Gun Capsule 0.6.1 installed.' -ForegroundColor Green
 
     $net = @(Get-ChildItem "$env:ProgramFiles\dotnet\shared\Microsoft.NETCore.App" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(\d+)\.' -and [int]$Matches[1] -ge 6 })
     if (-not $net) { Write-Host ''; Write-Host 'One thing is missing: the .NET 6 Desktop Runtime (x64). Get it from https://dotnet.microsoft.com/download/dotnet/6.0 before starting the game.' -ForegroundColor Yellow }

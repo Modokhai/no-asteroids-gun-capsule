@@ -14,6 +14,7 @@ namespace GunCapsule
     {
         static GameObject root;
         static readonly List<Mesh> meshes = new List<Mesh>();
+        static readonly Dictionary<string, Material> paints = new Dictionary<string, Material>();
 
         /// <summary>Where the gun sits on the ship, in the game's space.</summary>
         public static D3 Mount { get; private set; }
@@ -123,6 +124,8 @@ namespace GunCapsule
 
         static Material Paint(string name, Color color, float rough, float metal, Color emissive, float power)
         {
+            // Kept for the next launch; made again if the game has thrown it away.
+            if (paints.TryGetValue(name, out Material kept) && kept != null) return kept;
             var p = new Mat.StandardParams();
             p.name = "GunCapsule " + name;
             p.color = color;
@@ -130,7 +133,7 @@ namespace GunCapsule
             p.metalness = metal;
             p.emissive = emissive;
             p.emissiveIntensity = power;
-            return Mat.Standard(p);
+            return paints[name] = Mat.Standard(p);
         }
 
         static void Box(string name, Material mat, int layer, float s, double w, double h, double d, double round,

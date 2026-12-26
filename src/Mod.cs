@@ -6,7 +6,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-[assembly: MelonInfo(typeof(GunCapsule.Mod), "Gun Capsule", "0.6.0", "Local mod")]
+[assembly: MelonInfo(typeof(GunCapsule.Mod), "Gun Capsule", "0.6.1", "Local mod")]
 [assembly: MelonGame("Unruled Games", "No Asteroids")]
 
 namespace GunCapsule
@@ -22,6 +22,7 @@ namespace GunCapsule
         static bool ready, labelBroken, keysBroken, keysDone;
         static Label label;
         static string shown = "";
+        static (int kind, int speed, int ship, bool dock, string notice) seen;
 
         public override void OnInitializeMelon()
         {
@@ -290,23 +291,37 @@ namespace GunCapsule
         }
 
         // Straight into the list: the game's own helper throws on text it has no translation for.
-        static void AddKey(SeatPlay seats, string code, string text) =>
-            seats.keysUp.Add(new Il2CppSystem.ValueTuple<string, string>(code, text));
+        static void AddKey(SeatPlay seats, string code, string text)
+        {
+            if (!keyEntries.TryGetValue((code, text), out var entry))
+                keyEntries[(code, text)] = entry = new Il2CppSystem.ValueTuple<string, string>(code, text);
+            seats.keysUp.Add(entry);
+        }
+
+        static readonly System.Collections.Generic.Dictionary<(string, string), Il2CppSystem.ValueTuple<string, string>> keyEntries = new();
 
         public override void OnUpdate()
         {
             if (!ready || labelBroken || Aboard == null) return;
             try
             {
+                // Work the text out again only when something it shows has changed.
+                bool flying = Capsule.Flying;
+                int kind = flying ? 1 : Capsule.Notice != "" ? 2
+                    : keysBroken && Capsule.AtGuns(Aboard) && Capsule.CanLaunch(Aboard) ? 3 : 0;
+                var now = (kind, flying ? (int)Math.Round(Capsule.Vel.Length) : 0,
+                    flying ? (int)Math.Round(Capsule.ShipDistance) : 0, flying && Capsule.CanDock, Capsule.Notice);
+                if (now.Equals(seen)) return;
+
                 string text = "", key = LaunchKey.Value.Replace("Key", "");
-                if (Capsule.Out && Capsule.Flying)
+                if (flying)
                     text = $"GUN CAPSULE   {Capsule.Vel.Length:0} m/s   ship {Capsule.ShipDistance:0} m\n" +
                            (Capsule.Notice != "" ? Capsule.Notice
                             : Capsule.CanDock ? $"[{key}] Dock" : $"Hold [{key}] to recall");
                 else if (Capsule.Notice != "") text = Capsule.Notice;
-                else if (keysBroken && Capsule.AtGuns(Aboard) && Capsule.CanLaunch(Aboard)) text = $"[{key}] Launch gun capsule";
+                else if (kind == 3) text = $"[{key}] Launch gun capsule";
 
-                if (text == shown) return;
+                if (text == shown) { seen = now; return; }
                 var hud = Aboard.hud?.el;
                 if (hud == null) return;
                 if (label == null || label.parent == null || label.parent.Pointer != hud.Pointer)
@@ -327,6 +342,7 @@ namespace GunCapsule
                 }
                 label.text = text;
                 shown = text;
+                seen = now;
             }
             catch (Exception e)
             {

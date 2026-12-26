@@ -1,11 +1,11 @@
 # Gun Capsule for No Asteroids
 
-**Works with No Asteroids 1.1.2 (build 18b017536), tested 2026-12-25 with mod version 0.6.0 and MelonLoader 0.7.5.** A later game update may break it.
+**Works with No Asteroids 1.1.2 (build 18b017536), tested 2026-12-25 with mod version 0.6.1 and MelonLoader 0.7.5.** A later game update may break it.
 
 ## Download
 
-**[Download GunCapsule-0.6.0.zip](https://github.com/Modokhai/no-asteroids-gun-capsule/raw/main/GunCapsule-0.6.0.zip)** (23 MB), unzip it, close the game and run `Install.cmd`.
-The first game start needs internet and takes a few minutes. MelonLoader is included.
+**[Download GunCapsule-0.6.1.zip](https://github.com/Modokhai/no-asteroids-gun-capsule/raw/main/GunCapsule-0.6.1.zip)** (11 MB), unzip it, close the game and run `Install.cmd`.
+The first game start needs internet and takes a few minutes. MelonLoader is included, without the parts only Mono games use. The mod itself is under 50 KB.
 
 Fly the ship's gun around the asteroid. It is the same gun: same weapon, upgrades, damage, ore and battery.
 Flying costs no battery.

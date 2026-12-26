@@ -1,4 +1,4 @@
-GUN CAPSULE 0.6.0 for No Asteroids
+GUN CAPSULE 0.6.1 for No Asteroids
 
 INSTALL
 1. Unzip this whole folder anywhere. Close the game.
@@ -23,4 +23,5 @@ G near the ship docks. Hold G anywhere to come home. Shift boosts once you own T
 REMOVE
 Delete Mods\GunCapsule.dll. To remove all modding, also delete winhttp.dll and the MelonLoader folder.
 
-MelonLoader 0.7.5 (github.com/LavaGang/MelonLoader, Apache License 2.0) is included unmodified.
+MelonLoader 0.7.5 (github.com/LavaGang/MelonLoader, Apache License 2.0) is included. Its files are
+unchanged, but the parts only used by Mono games are left out to halve the download.
